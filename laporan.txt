@@ -1,0 +1,46 @@
+LAPORAN SINGKAT APLIKASI PERPUSTAKAAN
+
+Nama aplikasi: Ruang Baca - Sistem Informasi Perpustakaan
+Teknologi: Laravel 13, PHP 8.3+, MySQL, Bootstrap 5, Blade
+
+FITUR
+- Dashboard menampilkan jumlah jenis/judul buku, jumlah kategori, total stok, dan buku terbaru.
+- Daftar buku memakai tabel Bootstrap dengan paginasi.
+- Pencarian judul buku dan filter koleksi berdasarkan kategori.
+- Tambah, lihat daftar, ubah, dan hapus buku. Penghapusan menggunakan modal konfirmasi.
+- Validasi data untuk kode unik, judul, penulis, penerbit, tahun terbit, stok, dan kategori.
+- Seeder menyediakan lima kategori dan tujuh contoh buku.
+
+STRUKTUR DATABASE
+1. categories
+   - id: primary key
+   - name: nama kategori, unik
+   - created_at, updated_at: waktu pencatatan
+
+2. books
+   - id: primary key
+   - kode_buku: kode inventaris, unik
+   - judul: judul buku
+   - penulis: nama penulis
+   - penerbit: nama penerbit
+   - tahun_terbit: tahun publikasi
+   - stok: jumlah eksemplar
+   - category_id: kategori opsional, menjadi NULL saat kategori dihapus
+   - created_at, updated_at: waktu pencatatan
+
+Relasi: satu kategori dapat memiliki banyak buku (categories.id -> books.category_id).
+Model, View, dan Controller dipisahkan pada app/Models, resources/views, dan app/Http/Controllers.
+Struktur tabel dibuat oleh migration. Dump MySQL tersedia di database/perpustakaan.sql.
+Demo lokal dan pengujian memakai SQLite agar dapat dijalankan di lingkungan tanpa server MySQL.
+Konfigurasi .env.example sudah menggunakan MySQL; sesuaikan kredensial sebelum menjalankan di MySQL.
+
+CARA MENJALANKAN
+1. Salin .env.example menjadi .env dan isi koneksi DB MySQL lokal.
+2. Buat database bernama perpustakaan.
+3. Jalankan: composer install
+4. Jalankan: php artisan key:generate
+5. Jalankan: php artisan migrate --seed
+6. Jalankan: php artisan serve
+7. Buka alamat lokal yang ditampilkan Artisan, misalnya http://127.0.0.1:8000.
+
+Alternatif mengisi database: impor database/perpustakaan.sql melalui MySQL.
